@@ -1,0 +1,14 @@
+using System.Text.Json.Serialization;
+using BrowserUse.Core.Models;
+
+namespace BrowserUse.Models;
+
+public record Browsers404Error
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("detail")]
+    public string? Detail { get; init; } = "Profile not found";
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
